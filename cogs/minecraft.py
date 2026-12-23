@@ -59,7 +59,7 @@ class Minecraft(Cog):
                 except OSError as e:
                     if not isinstance(e, TimeoutError):
                         await self.bot.cogs["Helper"].respond(
-                            f"OSError: {server_name} ({client} {version}): "
+                            f"OSError: {server_name} ({client}): "
                             f"{domain}:{port}, {e}")
                     server_string += f"\n{client}: Unavailable"
                 else:

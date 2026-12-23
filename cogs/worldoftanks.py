@@ -2,7 +2,7 @@
 Implements commands for managing World of Tanks related commands.
 """
 
-from datetime import datetime as dt, time, timezone as tz
+from datetime import datetime as dt
 import random
 
 import discord
@@ -11,11 +11,19 @@ from discord.ext import tasks
 from constants import CONSTANTS as CONST
 from inglewood import Cog, Inglewood
 
+
+PREFERENTIAL_CHANCE = 1 / 20
+PREFERENTIAL_TIERS= {"II", "IV", "V", "VI", "VII", "VIII"}
+DOUBLE_CHANCE = 1 / 2
+DOUBLE_TIERS = {"IV"}
+
+
 def local_time(nonlocal_time: dt.time) -> dt.time:
     """
     Corrects the timezone of a given time to local time.
     """
     return dt.combine(dt.today(), nonlocal_time).astimezone().time()
+
 
 class WorldofTanks(Cog):
     """
@@ -76,7 +84,7 @@ class WorldofTanks(Cog):
         async def func(interaction: discord.Interaction) -> None:
             await interaction.response.defer()
             tiers = {
-                "Wildcard": 2, "I": 1, "II": 1, "III": 1, "IV": 1, "V": 2,
+                "Wildcard": 2, "I": 1, "II": 1, "III": 1, "IV": 2, "V": 2,
                 "VI": 2, "VII": 2, "VIII": 2, "IX": 2, "X": 2, "XI": 2
             }
             if battle_pass or self.cutoff_check():
@@ -88,9 +96,9 @@ class WorldofTanks(Cog):
             self.last = draw
             if draw == "I":
                 self.tier1 = True
-            elif (draw in ["II", "IV", "V", "VI", "VII", "VIII"]
-                    and random.random() < 1/30):
-                if draw in ["IV"] and random.random() < 1/2:
+            elif (draw in PREFERENTIAL_TIERS
+                  and random.random() < PREFERENTIAL_CHANCE):
+                if draw in DOUBLE_TIERS and random.random() < DOUBLE_CHANCE:
                     draw += " Double"
                 draw += " Preferential"
             await self.bot.cogs["Helper"].respond(draw, interaction)

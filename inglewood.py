@@ -2,7 +2,7 @@
 This module implements the inglewood discord bot.
 """
 
-from logging import Formatter
+import logging
 import os
 import sys
 
@@ -53,7 +53,9 @@ def main():
     """
     Creates and runs the Inglewood Discord bot.
     """
-    Inglewood().run(CONST["token"],log_formatter=Formatter("%(message)s"))
+    logging.getLogger("discord.gateway").setLevel(logging.WARNING)
+    Inglewood().run(CONST["token"],
+                    log_formatter=logging.Formatter("%(message)s"))
 
 
 if __name__ == "__main__":
